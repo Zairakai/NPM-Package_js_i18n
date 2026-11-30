@@ -5,7 +5,7 @@
 
 ---
 
-## 🔒 Reporting Vulnerabilities
+## Reporting Vulnerabilities
 
 | Channel | Description | Contact / Link |
 | :--- | :--- | :--- |
@@ -16,7 +16,7 @@ Please **do not disclose vulnerabilities publicly** until they have been reviewe
 
 ---
 
-## 🛡️ Security Features
+## Security Features
 
 ### Protection Layers
 
@@ -27,7 +27,7 @@ Please **do not disclose vulnerabilities publicly** until they have been reviewe
 
 ---
 
-## 🔍 Security Scope
+## Security Scope
 
 `@zairakai/js-i18n` provides translation, pluralization, and locale switching utilities:
 
