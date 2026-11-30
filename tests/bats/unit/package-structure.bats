@@ -241,15 +241,15 @@ teardown() {
   assert_file_not_contains "${PROJECT_ROOT}/README.md" "npm-packages%2Fi18n"
 }
 
-@test "the README shows the icon, not the banner" {
-  assert_file_contains "${PROJECT_ROOT}/README.md" "assets/icon.png"
-  assert_file_not_contains "${PROJECT_ROOT}/README.md" "assets/banner.png"
+@test "the README opens with the banner" {
+  assert_file_contains "${PROJECT_ROOT}/README.md" "assets/banner.png"
+  run head -n 1 "${PROJECT_ROOT}/README.md"
+  [[ "$output" == '<p align="center">' ]]
 }
 
-@test "the README folds its long sections in details" {
-  for title in "Pluralization: singular" "Count and replacements together" "Managing locales at runtime" "Error handling" "Pluralization syntax"; do
-    assert_file_contains "${PROJECT_ROOT}/README.md" "<summary>${title}"
-  done
+@test "the README points to the usage guide, which holds the examples" {
+  assert_file_contains "${PROJECT_ROOT}/README.md" "/guides/usage/"
+  assert_file_contains "${PROJECT_ROOT}/docs/data/guides/usage.md" "## Basic translation"
 }
 
 @test "no table of the Markdown files has lost the start of its separator line" {
