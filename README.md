@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://gitlab.com/zairakai/npm-packages/js-i18n/-/raw/main/assets/icon.png" alt="JS i18n" width="160">
+  <img src="https://gitlab.com/zairakai/npm-packages/js-i18n/-/raw/main/assets/banner.png" alt="JS i18n: internationalization with Laravel-style translations, replacements and pluralization" width="720">
 </p>
 
 # JS i18n
@@ -21,10 +21,6 @@
 
 Internationalization library for the web with Laravel-style translation, pluralization, dot-notation keys and multi-locale support. Translations are validated at runtime with `zod`.
 
-**Documentation: [js-i18n-8f9736.gitlab.io][docs]**
-
----
-
 ## Features
 
 - **Laravel-style `__()`** - familiar `:attribute` replacement and `{0} | {1} | [2,*] :count` pluralization
@@ -33,13 +29,9 @@ Internationalization library for the web with Laravel-style translation, plurali
 - **Runtime validation** - translation data validated at runtime, invalid structures throw with a descriptive error message
 - **Type-safe** - full TypeScript types for IDE support and static analysis
 
----
-
 ## Documentation
 
-The documentation site has this guide and the reference of the API generated from the source with TypeDoc, for every released version (selector at the top right, `next` is `main`). Build it with `cd docs && npm ci && npm run dev`. It is published with GitLab Pages from `main`.
-
----
+The [documentation site][docs] has the [usage guide](https://js-i18n-8f9736.gitlab.io/guides/usage/) (in a bundler or in the browser, with examples for the translation, the pluralization, the locales at runtime and the errors) and the reference of every function and type, generated from the source with TypeDoc, for every released version (selector at the top right, `next` is `main`). Build it with `cd docs && npm ci && npm run dev`: see [CONTRIBUTING.md](CONTRIBUTING.md#documentation-site).
 
 ## Install
 
@@ -47,136 +39,7 @@ The documentation site has this guide and the reference of the API generated fro
 npm install @zairakai/js-i18n
 ```
 
-### In the browser
-
-The library is made for the web: ESM and CommonJS builds, no Node.js built-ins, `"sideEffects": false`. A bundler keeps only what you import (the tests of this repository check it with esbuild): a project that imports `applyPluralization` alone gets a few hundred bytes. `createTranslator` validates the translations with `zod`, so it brings `zod` with it.
-
-There is no minimum browser version.
-
----
-
-## Usage
-
-### Basic translation
-
-```typescript
-import { createI18n } from '@zairakai/js-i18n'
-
-const i18n = createI18n(
-  {
-    en: {
-      welcome: 'Welcome, :name!',
-      auth: {
-        login: 'Sign in',
-        logout: 'Sign out',
-      },
-    },
-    fr: {
-      welcome: 'Bienvenue, :name !',
-      auth: {
-        login: 'Se connecter',
-        logout: 'Se déconnecter',
-      },
-    },
-  },
-  'en'
-)
-
-i18n.__('welcome', { name: 'Stan' }) // "Welcome, Stan!"
-i18n.__('auth.login')               // "Sign in"
-```
-
-<details>
-<summary>Pluralization: singular, plural and ranges</summary>
-
-```typescript
-import { createI18n } from '@zairakai/js-i18n'
-
-const i18n = createI18n({
-  en: {
-    apples: '{0} No apples|{1} One apple|[2,*] :count apples',
-    files: '[0,1] :count file|[2,*] :count files',
-  },
-})
-
-i18n.__('apples', 0) // "No apples"
-i18n.__('apples', 1) // "One apple"
-i18n.__('apples', 5) // "5 apples"
-```
-
-</details>
-
-<details>
-<summary>Count and replacements together</summary>
-
-```typescript
-i18n.__('files', 3, { extra: 'info' }) // "3 files"
-```
-
-</details>
-
-<details>
-<summary>Managing locales at runtime</summary>
-
-```typescript
-i18n.setLocale('fr')
-i18n.getLocale()              // "fr"
-i18n.getAvailableLocales()    // ["en", "fr"]
-
-i18n.setTranslations('de', { welcome: 'Willkommen, :name!' })
-i18n.addTranslations('de', { auth: { login: 'Anmelden' } })
-
-i18n.hasTranslation('auth.login', 'de') // true
-i18n.hasTranslation('auth.logout', 'de') // false
-```
-
-</details>
-
-<details>
-<summary>Error handling: what throws and when</summary>
-
-Translation data is validated at runtime. Invalid structures (e.g. loading from an API or external JSON) throw an `Error` with a descriptive message indicating exactly what is wrong.
-
-```typescript
-import { createI18n } from '@zairakai/js-i18n'
-
-try {
-  const data = await fetchTranslations() // unknown external data
-  const i18n = createI18n(data, 'en')
-} catch (e) {
-  // e.message describes the invalid field and its path
-  console.error('Invalid translation data:', (e as Error).message)
-}
-```
-
-The same applies to `setTranslations()`, `addTranslations()`, and `translate()` when replacements are malformed.
-
-</details>
-
-<details>
-<summary>Pluralization syntax: the forms a translation can take</summary>
-
-The pluralization format follows Laravel's `trans_choice` pattern exactly.
-
-| Pattern | Matches | Example |
-| :--- | :--- | :--- |
-| `{0}` | Exactly 0 | `{0} No items` |
-| `{1}` | Exactly 1 | `{1} One item` |
-| `{n}` | Exactly n | `{5} Exactly five` |
-| `[2,*]` | 2 and above | `[2,*] :count items` |
-| `[0,1]` | 0 or 1 | `[0,1] :count file` |
-| `[1,10]` | Between 1 and 10 (inclusive) | `[1,10] a few items` |
-
-Forms are separated by `|`. The `:count` placeholder is automatically replaced by the count value.
-
-```typescript
-// Full example
-'{0} No apples|{1} One apple|[2,*] :count apples'
-```
-
-</details>
-
----
+The library is made for the web (ESM and CommonJS builds, `"sideEffects": false`): the usage guide says how to import it, and what the browsers need.
 
 ## Development
 
@@ -190,17 +53,13 @@ make ci              # run CI validation locally
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md) for the full development workflow.
 
----
-
-## Getting Help
+## Getting help
 
 [![License][license-badge]][license]
 [![Security Policy][security-badge]][security]
 [![Issues][issues-badge]][issues]
 
-**Made with ❤️ by [Zairakai][ecosystem]**
-
-<!-- Reference Links -->
+Made by [Zairakai][ecosystem].
 
 ## Statistics
 
