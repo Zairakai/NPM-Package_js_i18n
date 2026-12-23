@@ -62,6 +62,7 @@ export const selectPluralForm = (message: string, count: number): string => {
   // Fallback to simple plural logic (no special conditions)
   const simpleParts = parts.filter((part) => {
     const trimmed = part.trim()
+
     // eslint-disable-next-line no-useless-escape
     return !trimmed.match(/^[{\[]/) // No special condition markers
   })
@@ -108,5 +109,6 @@ export const applyPluralization = (
   ) {
     return selectPluralForm(translation, count)
   }
+
   return translation
 }
